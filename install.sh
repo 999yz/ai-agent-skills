@@ -1,9 +1,43 @@
 #!/usr/bin/env bash
 # 把本包的技能复制到某个 agent 宿主的技能目录。
-# 用法: ./install.sh [目标目录]   默认 ~/.workbuddy/skills
+# 用法: ./install.sh [目标目录]
 set -euo pipefail
 
-TARGET="${1:-$HOME/.workbuddy/skills}"
+if [ "$#" -gt 1 ]; then
+  echo "用法: ./install.sh [目标目录]" >&2
+  exit 2
+fi
+
+TARGET="${1:-}"
+if [ -z "$TARGET" ]; then
+  host="${AGENT_SKILLS_HOST:-}"
+  if [ -z "$host" ]; then
+    codex="${CODEX_THREAD_ID:-}${CODEX_SESSION_ID:-}${CODEX_HOME:-}"
+    claude="${CLAUDECODE:-}${CLAUDE_CODE_ENTRYPOINT:-}"
+    workbuddy="${WORKBUDDY_SESSION_ID:-}${WORKBUDDY_HOME:-}"
+    case ":${PATH:-}:" in
+      */.workbuddy/binaries/*) workbuddy=1 ;;
+    esac
+    case "${codex:+1}${claude:+2}${workbuddy:+3}" in
+      1) host=codex ;;
+      2) host=claude ;;
+      3) host=workbuddy ;;
+      *)
+        echo "无法唯一识别当前宿主。请传入目标目录，或设置 AGENT_SKILLS_HOST=codex、claude 或 workbuddy。" >&2
+        exit 2
+        ;;
+    esac
+  fi
+  case "$host" in
+    codex) TARGET="${CODEX_HOME:-$HOME/.codex}/skills" ;;
+    claude) TARGET="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" ;;
+    workbuddy) TARGET="${WORKBUDDY_HOME:-$HOME/.workbuddy}/skills" ;;
+    *)
+      echo "不支持的 AGENT_SKILLS_HOST: $host。请使用 codex、claude、workbuddy 或传入目标目录。" >&2
+      exit 2
+      ;;
+  esac
+fi
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/skills"
 
 if [ ! -d "$SRC" ]; then

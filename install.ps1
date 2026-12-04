@@ -1,10 +1,34 @@
 # 把技能复制到 agent 宿主的技能目录（Windows / PowerShell）
-# 用法: .\install.ps1 [-Target <目录>]    默认 $env:USERPROFILE\.workbuddy\skills
+# 用法: .\install.ps1 [-Target <目录>]
 param(
-    [string]$Target = (Join-Path $env:USERPROFILE ".workbuddy\skills")
+    [string]$Target
 )
 
 $ErrorActionPreference = "Stop"
+
+if (-not $Target) {
+    $AgentHost = $env:AGENT_SKILLS_HOST
+    if (-not $AgentHost) {
+        $DetectedHosts = @(
+            if ($env:CODEX_THREAD_ID -or $env:CODEX_SESSION_ID -or $env:CODEX_HOME) { "codex" }
+            if ($env:CLAUDECODE -or $env:CLAUDE_CODE_ENTRYPOINT) { "claude" }
+            if ($env:WORKBUDDY_SESSION_ID -or $env:WORKBUDDY_HOME -or ($env:Path -replace '\\', '/') -like '*/.workbuddy/binaries/*') {
+                "workbuddy"
+            }
+        )
+        if ($DetectedHosts.Count -ne 1) {
+            throw "无法唯一识别当前宿主。请传入 -Target，或设置 AGENT_SKILLS_HOST 为 codex、claude 或 workbuddy。"
+        }
+        $AgentHost = $DetectedHosts[0]
+    }
+    $AgentRoot = switch -CaseSensitive ($AgentHost) {
+        "codex" { if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" } }
+        "claude" { if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME ".claude" } }
+        "workbuddy" { if ($env:WORKBUDDY_HOME) { $env:WORKBUDDY_HOME } else { Join-Path $HOME ".workbuddy" } }
+        default { throw "不支持的 AGENT_SKILLS_HOST: $AgentHost。请使用 codex、claude、workbuddy 或传入 -Target。" }
+    }
+    $Target = Join-Path $AgentRoot "skills"
+}
 $Src = Join-Path $PSScriptRoot "skills"
 
 if (-not (Test-Path $Src)) {

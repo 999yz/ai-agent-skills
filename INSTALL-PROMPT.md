@@ -18,7 +18,9 @@ cd /tmp/ai-agent-skills && ./install.sh
 ```
 
 - macOS / Linux 用 `install.sh`，Windows 用 `install.ps1`
-- 默认装到 `~/.workbuddy/skills`；**我用的是 WorkBuddy / Codex / Claude Code（请按实际替换）**，对应 `~/.codex/skills`、`~/.claude/skills`
+- 不带参数时，安装器识别当前智能体。WorkBuddy 安装到 `~/.workbuddy/skills`，Codex 安装到 `~/.codex/skills`，Claude Code 安装到 `~/.claude/skills`。如果宿主设置了自定义根目录，则使用该目录下的 `skills/`。
+- 如果你知道自己运行在哪个智能体里，但 shell 没有传递宿主标记，请在第一次执行前指定宿主。例如 Codex 用 `AGENT_SKILLS_HOST=codex ./install.sh`，PowerShell 用 `$env:AGENT_SKILLS_HOST = "codex"; .\install.ps1`，其他受支持的值为 `workbuddy` 和 `claude`。
+- 直接指定路径优先级最高。其他宿主使用 `./install.sh "<技能目录>"` 或 `.\install.ps1 -Target "<技能目录>"`。普通终端或无法唯一识别宿主时，安装器会退出并提示选择。
 - 脚本只复制、遇到同名目录会跳过，不会覆盖我已有的技能
 - 装完请告诉我：装了哪些、哪些还需要额外依赖，并提醒我**新建会话**（技能列表在会话开始时加载）
 

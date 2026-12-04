@@ -23,21 +23,26 @@
 
 ## 二、安装
 
+在 WorkBuddy、Codex 或 Claude Code 中直接运行安装器。脚本根据当前进程的宿主标记选择上表的全局技能目录。若宿主设置了自定义根目录，使用该目录下的 `skills/`。普通终端没有标记，或同时检测到多个宿主时，脚本会退出并提示明确指定。
+
 **macOS / Linux**
 
 ```bash
-./install.sh ~/.workbuddy/skills      # WorkBuddy
-./install.sh ~/.codex/skills          # Codex
-./install.sh ~/.claude/skills         # Claude Code
+./install.sh
+AGENT_SKILLS_HOST=codex ./install.sh  # 普通终端，明确选择 Codex
+./install.sh "/path/to/skills"       # 显式目录优先
 ```
 
 **Windows（PowerShell）**
 
 ```powershell
-.\install.ps1 -Target "$env:USERPROFILE\.workbuddy\skills"
+.\install.ps1
+$env:AGENT_SKILLS_HOST = "codex"
+.\install.ps1
+.\install.ps1 -Target "C:\path\to\skills"
 ```
 
-不带参数时两边都默认装到 `~/.workbuddy/skills`。脚本只做复制，不删除目标目录里已有的技能（同名则跳过，不覆盖）。
+`AGENT_SKILLS_HOST` 接受 `codex`、`claude`、`workbuddy`。脚本复制缺失的目录，保留目标目录中已有的同名技能。
 
 手动安装也可以：把 `skills/` **里面的内容**（不是 `skills/` 目录本身）整份拷进目标目录。这一点对 `_shared/` 很关键——`brooks-*` 用 `../_shared/` 相对路径引用它，必须与四个 brooks 目录平级。
 
@@ -55,14 +60,14 @@
 
 ```bash
 git clone <仓库地址> /tmp/ai-agent-skills
-/tmp/ai-agent-skills/install.sh ~/.workbuddy/skills
+/tmp/ai-agent-skills/install.sh
 ```
 
 或直接对智能体说：
 
 > 帮我从这个仓库装技能：`git clone <仓库地址> /tmp/ai-agent-skills`，然后运行 `/tmp/ai-agent-skills/install.sh`，装完新建会话再验证。
 
-更新时 `git -C /tmp/ai-agent-skills pull` 后重跑一次安装脚本即可（同名技能会跳过，不会覆盖已有修改）。
+拉取新版本后重跑安装脚本可补装新技能。已有同名技能会被跳过，需要更新时先比较本地修改。
 
 ---
 
