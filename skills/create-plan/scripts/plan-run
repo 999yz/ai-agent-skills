@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+scripts=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+runtime="$scripts/../.runtime"
+export PATH="$scripts/../bin:$runtime/bin:$runtime/mermaid/node_modules/.bin:$PATH"
+export PUPPETEER_EXECUTABLE_PATH="${PUPPETEER_EXECUTABLE_PATH:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
+script=$1
+shift
+exec "$runtime/python/bin/python" "$scripts/$script" "$@"

@@ -1,0 +1,5 @@
+#!/bin/sh
+# pdftoppm stand-in: renders with the bundled PDFium instead of poppler.
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$here/../.runtime/python/bin/python" "$here/pdftoppm.py" "$@"
