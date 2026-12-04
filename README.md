@@ -135,8 +135,6 @@ npm install --prefix .runtime/mermaid @mermaid-js/mermaid-cli
 
 | 项 | 原因 |
 |---|---|
-| `xunji-coach` | 含个人身体档案（体脂、目标、训练偏好），不适合分发 |
-| `a-share-morning-brief` | 技能市场内容，需各自安装 |
 | `document-docx/pptx/xlsx` | 与宿主内置办公能力重叠；如果你的宿主没有内置文档技能，可另从 `anthropics/skills` 取 |
 | `.runtime/` | 640 MB 的 Python 运行时，按上文命令自行构建 |
 
