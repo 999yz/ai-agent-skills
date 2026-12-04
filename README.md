@@ -1,4 +1,4 @@
-# Agent 技能包 · 29 个
+# ai-agent-skills · 29 个技能
 
 一套跨宿主通用的 Agent Skills（`SKILL.md` 格式），覆盖代码审查、架构审计、技术债、测试质量、正式方案交付、PDF 处理、长任务规划、前端视觉、开发纪律与 Agent 评估。
 
@@ -54,15 +54,15 @@
 ### 从仓库安装
 
 ```bash
-git clone <仓库地址> /tmp/agent-skills
-/tmp/agent-skills/install.sh ~/.workbuddy/skills
+git clone <仓库地址> /tmp/ai-agent-skills
+/tmp/ai-agent-skills/install.sh ~/.workbuddy/skills
 ```
 
 或直接对智能体说：
 
-> 帮我从这个仓库装技能：`git clone <仓库地址> /tmp/agent-skills`，然后运行 `/tmp/agent-skills/install.sh`，装完新建会话再验证。
+> 帮我从这个仓库装技能：`git clone <仓库地址> /tmp/ai-agent-skills`，然后运行 `/tmp/ai-agent-skills/install.sh`，装完新建会话再验证。
 
-更新时 `git -C /tmp/agent-skills pull` 后重跑一次安装脚本即可（同名技能会跳过，不会覆盖已有修改）。
+更新时 `git -C /tmp/ai-agent-skills pull` 后重跑一次安装脚本即可（同名技能会跳过，不会覆盖已有修改）。
 
 ---
 
