@@ -1,16 +1,18 @@
 # 来源与改动说明
 
-本包 29 个技能来自以下上游项目。**分发前请确认各上游许可**，本表只标注已知信息。
+本包 29 个技能来自以下上游项目。许可全文收录于本仓库 `LICENSES/` 目录。
 
-| 技能 | 上游仓库 | 许可 |
-|---|---|---|
-| `brooks-review` `brooks-audit` `brooks-debt` `brooks-test` + `_shared/` | https://github.com/hyhmrright/brooks-lint | MIT（以仓库为准） |
-| `create-plan` + 4 子技能 | https://github.com/py-sit/create-plan-skill | MIT（`SKILL.md` frontmatter 声明） |
-| `document-pdf` | https://github.com/anthropics/skills（`pdf`） | 见目录内 `LICENSE.txt` |
-| `frontend-skill` | https://github.com/openai/skills（`.curated/frontend-skill`） | 见目录内 `LICENSE.txt` |
-| `planning-with-files-zh` | https://github.com/othmanadi/planning-with-files | MIT（以仓库为准） |
-| `brainstorming` `writing-plans` `executing-plans` `subagent-driven-development` `dispatching-parallel-agents` `test-driven-development` `systematic-debugging` `verification-before-completion` `requesting-code-review` `receiving-code-review` `finishing-a-development-branch` `using-git-worktrees` | https://github.com/obra/superpowers（v5.x） | 以仓库为准 |
-| `context-compression` `filesystem-context` `tool-design` `evaluation` `advanced-evaluation` | https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering | MIT（以仓库为准） |
+| 项目 | 技能 | 上游仓库 | 许可 | 许可全文 |
+|---|---|---|---|---|
+| brooks-lint | `brooks-review` `brooks-audit` `brooks-debt` `brooks-test` + `_shared/` | https://github.com/hyhmrright/brooks-lint | MIT | `LICENSES/brooks-lint.LICENSE` |
+| create-plan-skill | `create-plan` + 4 子技能 | https://github.com/py-sit/create-plan-skill | MIT | 技能目录内 `license.txt` |
+| anthropics/skills | `document-pdf` | https://github.com/anthropics/skills（`pdf`） | 见专有条款 | 技能目录内 `LICENSE.txt` |
+| openai/skills | `frontend-skill` | https://github.com/openai/skills（`.curated/frontend-skill`） | 见专有条款 | 技能目录内 `LICENSE.txt` |
+| planning-with-files | `planning-with-files-zh` | https://github.com/othmanadi/planning-with-files | MIT | `LICENSES/planning-with-files.LICENSE` |
+| superpowers | 12 个开发纪律技能 | https://github.com/obra/superpowers（v5.x） | MIT | `LICENSES/superpowers.LICENSE` |
+| Agent-Skills-for-Context-Engineering | `context-compression` `filesystem-context` `tool-design` `evaluation` `advanced-evaluation` | https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering | MIT | `LICENSES/context-engineering.LICENSE` |
+
+MIT 类许可要求保留版权声明与许可文本，本仓库通过 `LICENSES/` 目录满足；`document-pdf` 与 `frontend-skill` 的条款见其技能目录内的 `LICENSE.txt`，使用前请自行阅读。
 
 ## 相对上游的改动
 
